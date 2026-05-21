@@ -1,0 +1,24 @@
+{
+  "name": "cursor-rules-cyber",
+  "version": "1.0.0",
+  "description": "Security-first rules, skills, hooks, and agents for building safer applications from an AppSec perspective.",
+  "author": {
+    "name": "Dogukan Kurnaz",
+    "email": "dogukankurnaz@gmail.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "appsec",
+    "secure-coding",
+    "owasp",
+    "threat-modeling",
+    "code-review"
+  ],
+  "skills": "./skills/",
+  "rules": "./rules/",
+  "agents": "./agents/",
+  "hooks": "./hooks/hooks.json",
+  "mcpServers": "./.mcp.json",
+  "lspServers": "./.lsp.json"
+}

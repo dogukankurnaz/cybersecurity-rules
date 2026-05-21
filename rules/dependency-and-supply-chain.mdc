@@ -1,0 +1,16 @@
+---
+description: Reduce dependency, package, and build pipeline security risk.
+alwaysApply: false
+globs: "**/{package.json,pnpm-lock.yaml,yarn.lock,package-lock.json,requirements*.txt,pyproject.toml,poetry.lock,Pipfile,go.mod,go.sum,Cargo.toml,Cargo.lock,Gemfile,Gemfile.lock,pom.xml,build.gradle,gradle.lockfile,composer.json,composer.lock,Dockerfile,docker-compose*.yml,.github/workflows/*.yml}"
+---
+
+When changing dependencies, build scripts, containers, or CI:
+
+- Prefer maintained packages with clear ownership, recent releases, and minimal transitive dependency trees.
+- Avoid adding packages for small tasks that the standard library or existing project dependencies already handle.
+- Do not add install-time scripts, postinstall hooks, curl-to-shell commands, or privileged build steps unless the user explicitly accepts the risk.
+- Pin base images and action versions where practical. Avoid floating privileged images for production builds.
+- Keep dependency changes scoped. Explain why each new package is needed and whether it runs in production, build, or test paths.
+- Check for dependency confusion risk when using private package names or internal scopes.
+- Avoid exposing secrets to pull_request workflows from forks, untrusted build scripts, or generated artifacts.
+- Prefer read-only tokens and least-privilege CI permissions by default.

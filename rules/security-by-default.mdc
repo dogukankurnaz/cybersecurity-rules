@@ -1,0 +1,16 @@
+---
+description: Apply secure-by-default engineering rules to all generated or modified code.
+alwaysApply: true
+globs: "**/*"
+---
+
+Build security into the implementation path, not as a cleanup pass.
+
+- Treat all client input, request headers, cookies, file metadata, webhook bodies, queue messages, environment variables, and third-party responses as untrusted until validated.
+- Enforce authorization on the server for every sensitive object and action. Do not rely on hidden UI, client-side route guards, or user-controlled role claims.
+- Fail closed for permission checks, parser errors, signature verification, feature flags that protect sensitive behavior, and security middleware.
+- Use framework-provided escaping, parameterization, CSRF protection, session handling, password hashing, and cryptography before custom code.
+- Avoid string-built SQL, shell commands, HTML, LDAP filters, template expressions, and file paths. Use structured APIs and allowlists.
+- Keep security-relevant errors useful for operators but generic for users. Do not leak stack traces, secrets, tokens, internal hosts, or tenant identifiers.
+- Add regression tests for security behavior when touching authentication, authorization, payment, tenant isolation, file upload, parsing, rendering, redirects, webhooks, secrets, or privileged automation.
+- Prefer narrow, explicit permissions for services, tokens, IAM policies, database users, and CI jobs.

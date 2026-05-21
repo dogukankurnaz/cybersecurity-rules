@@ -1,0 +1,18 @@
+---
+description: Secure web application patterns for APIs, frontends, server actions, and backend handlers.
+alwaysApply: false
+globs: "**/*.{js,jsx,ts,tsx,mjs,cjs,py,rb,php,go,java,cs,rs}"
+---
+
+When changing web-facing code:
+
+- Validate request bodies, query params, route params, headers, cookies, and uploaded files with schemas or explicit allowlists.
+- Perform authorization after loading the target object and before returning, mutating, exporting, deleting, or linking it.
+- Scope every database query by tenant, owner, organization, or project where the domain model requires isolation.
+- Use parameterized queries or ORM query builders. Never concatenate attacker-controlled values into queries.
+- Encode output for the rendering context. Avoid raw HTML sinks unless the data is sanitized with a maintained sanitizer and strict allowlist.
+- Protect state-changing browser requests with CSRF defenses unless the route is intentionally token-only and cannot be reached by ambient credentials.
+- Verify webhook signatures over the raw request body, enforce timestamp tolerance, and make replay handling explicit.
+- Treat redirects and callback URLs as allowlisted destinations. Do not redirect to arbitrary user-provided URLs.
+- Apply size limits, type checks, storage isolation, and malware scanning hooks to file uploads where relevant.
+- Add rate limits or abuse controls for login, password reset, invitation, export, search, expensive generation, and public endpoints.
